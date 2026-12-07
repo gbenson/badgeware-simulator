@@ -1,0 +1,32 @@
+[project]
+name = "badgeware-simulator"
+version = "0.0.0"
+authors = [{ name = "Gary Benson", email = "gary@gbenson.net" }]
+description = "Simulator for Badgeware applications"
+readme = "README.md"
+dependencies = [
+    "pygame~=2.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "flake8~=7.5",
+    "flake8-quotes~=3.4",
+    "mypy~=2.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/gbenson/badgeware-simulator"
+Source = "https://github.com/gbenson/badgeware-simulator"
+
+[project.scripts]
+bws = "badgeware_simulator.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.mypy]
+mypy_path = "stubs"
+warn_unused_configs = true
+strict = true

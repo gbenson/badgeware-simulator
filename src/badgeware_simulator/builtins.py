@@ -8,6 +8,8 @@ from inspect import currentframe
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeVar, cast
 
+from .picovector import image
+
 if TYPE_CHECKING:
     from .badgeware.badge import Badge
 
@@ -44,6 +46,14 @@ class Builtins:
     @badge.setter
     def badge(self, badge: Badge) -> None:
         setattr(_builtins, "badge", badge)
+
+    @property
+    def screen(self) -> image:
+        return cast(image, getattr(_builtins, "screen"))
+
+    @screen.setter
+    def screen(self, screen: image) -> None:
+        setattr(_builtins, "screen", screen)
 
 
 builtins = Builtins()

@@ -1,6 +1,9 @@
 from typing import overload
 
-from ..builtins import builtin
+from ..builtins import builtins, builtin
+from ..picovector import image
+
+from . import display
 
 #LORES = builtin(0b00)
 HIRES = builtin(0b01)
@@ -17,4 +20,23 @@ class Badge:
         ...
 
     def mode(self, mode: int | None = None) -> int | None:
-        raise NotImplementedError
+        if mode is None:
+            raise NotImplementedError  # pragma: no cover
+
+        # https://github.com/pimoroni/tufty2350/
+        # modules/common/badgeware/badge.py:
+        # :method:`Badge.mode`
+        display.fullres(bool(mode & HIRES))
+        #display.set_vsync(bool(mode & VSYNC))
+        #display.set_framerate(90)
+
+        #prev_screen = getattr(builtins, "screen", None)
+        #prev_font = getattr(prev_screen, "font", None)
+        #prev_pen = getattr(prev_screen, "pen", None)
+
+        screen = image(display.WIDTH, display.HEIGHT, memoryview(display))
+        builtins.screen = screen
+        #screen.font = prev_font if prev_font is not None else font.sins
+        #screen.pen = prev_pen if prev_pen is not None else self.default_pen
+
+        return None

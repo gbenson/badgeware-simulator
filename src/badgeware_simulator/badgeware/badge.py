@@ -1,9 +1,15 @@
+import sys
+
 from typing import overload
 
 from ..builtins import builtins, builtin
 from ..picovector import image
 
 from . import display
+
+if sys.version_info[:2] < (3, 12):
+    from ..compat import memoryview  # pragma: no cover
+
 
 #LORES = builtin(0b00)
 HIRES = builtin(0b01)

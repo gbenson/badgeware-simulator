@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+import builtins as _builtins
+import re
+
+from functools import lru_cache
+from inspect import currentframe
+from pathlib import Path
+from typing import TYPE_CHECKING, TypeVar, cast
+
+if TYPE_CHECKING:
+    from .badgeware.badge import Badge
+
+T = TypeVar("T")
+
+
+class Builtins:
+    __slots__ = ()  # crowbar non-property access
+
+    # Constants
+
+    @property
+    def HIRES(self) -> int:
+        return cast(int, getattr(_builtins, "HIRES"))
+
+    @HIRES.setter
+    def HIRES(self, value: int) -> None:
+        setattr(_builtins, "HIRES", value)
+
+    @property
+    def VSYNC(self) -> int:
+        return cast(int, getattr(_builtins, "VSYNC"))
+
+    @VSYNC.setter
+    def VSYNC(self, value: int) -> None:
+        setattr(_builtins, "VSYNC", value)
+
+    # Objects
+
+    @property
+    def badge(self) -> Badge:
+        return getattr(_builtins, "badge")  # type: ignore[no-any-return]
+
+    @badge.setter
+    def badge(self, badge: Badge) -> None:
+        setattr(_builtins, "badge", badge)
+
+
+builtins = Builtins()
+
+
+_BUILTIN_RE = re.compile(r"\s*(\w+)\s*=\s*builtin\(([^()]+)\)\s*(?:#.*)?")
+
+
+def builtin(value: T) -> T:
+    if (frame := currentframe()) is None:
+        raise NotImplementedError  # pragma: no cover
+    try:
+        if (frame := frame.f_back) is None:
+            raise RuntimeError  # pragma: no cover
+        assert frame is not None
+        filename = frame.f_code.co_filename
+        lineno = frame.f_lineno
+    finally:
+        del frame
+    if lineno < 0:
+        raise ValueError(lineno)  # pragma: no cover
+    line = _file_lines(filename)[lineno - 1]
+    m = _BUILTIN_RE.fullmatch(line)
+    if m is None:
+        raise ValueError(line)  # pragma: no cover
+    name, check_value = m.groups()
+    if eval(check_value, {}, {}) != value:
+        raise ValueError(line)  # pragma: no cover
+    setattr(builtins, name, value)
+    return value
+
+
+@lru_cache
+def _file_lines(path: str | Path) -> list[str]:
+    return Path(path).read_text().splitlines()

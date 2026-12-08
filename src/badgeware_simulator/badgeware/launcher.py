@@ -7,6 +7,9 @@ from secrets import token_urlsafe
 from threading import Lock
 
 from ..atomic import prepended_to_sys_path
+from ..builtins import builtins
+
+from .badge import Badge
 
 _lock = Lock()
 
@@ -23,6 +26,9 @@ def _launch(path: str) -> None:
 
     # Read code early so we know we have a valid path.
     code = codepath.read_text()
+
+    # (Re)initialize the badge.
+    builtins.badge = Badge()
 
     # Build the scope we'll execute the code with.
     scope = {

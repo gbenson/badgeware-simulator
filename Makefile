@@ -4,7 +4,7 @@ check: test
 
 lint:
 	flake8
-	mypy src
+	mypy src tests
 
 test: lint
-	pytest
+	pytest -v

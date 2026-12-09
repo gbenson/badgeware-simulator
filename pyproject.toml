@@ -13,6 +13,8 @@ dev = [
     "flake8~=7.5",
     "flake8-quotes~=3.4",
     "mypy~=2.4",
+    "pytest~=9.2",
+    "pytest-cov~=7.1",
 ]
 
 [project.urls]
@@ -30,3 +32,17 @@ build-backend = "setuptools.build_meta"
 mypy_path = "stubs"
 warn_unused_configs = true
 strict = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=badgeware_simulator"
+log_level="debug"
+
+[tool.coverage.run]
+omit = [
+    "*/venv/*",
+    "*/.venv/*",
+    "*/badgeware_simulator/__main__.py",
+]
+
+[tool.coverage.report]
+skip_covered = true

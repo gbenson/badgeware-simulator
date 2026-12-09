@@ -8,7 +8,7 @@ from inspect import currentframe
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeVar, cast
 
-from .picovector import image
+from .picovector import image, color
 
 if TYPE_CHECKING:
     from .badgeware.badge import Badge
@@ -36,6 +36,16 @@ class Builtins:
     @VSYNC.setter
     def VSYNC(self, value: int) -> None:
         setattr(_builtins, "VSYNC", value)
+
+    # Types
+
+    @property
+    def color(self) -> type[color]:
+        return cast(type[color], getattr(_builtins, "color"))
+
+    @color.setter
+    def color(self, color: type[color]) -> None:
+        setattr(_builtins, "color", color)
 
     # Objects
 

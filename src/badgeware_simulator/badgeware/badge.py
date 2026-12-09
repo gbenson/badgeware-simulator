@@ -46,3 +46,15 @@ class Badge:
         #screen.pen = prev_pen if prev_pen is not None else self.default_pen
 
         return None
+
+    def clear(self) -> None:
+        # https://github.com/pimoroni/tufty2350/
+        # modules/common/badgeware/badge.py:
+        # :method:`Badge.clear`
+        pass
+
+    def poll(self) -> None:
+        # https://github.com/pimoroni/tufty2350/
+        # modules/common/badgeware/badge.py:
+        # :method:`Badge.poll`
+        pass

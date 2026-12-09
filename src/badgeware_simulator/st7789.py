@@ -18,3 +18,6 @@ class ST7789:
 
     def __buffer__(self, flags: int, /) -> memoryview:
         return compat.memoryview(simulator.display)
+
+    def update(self) -> None:
+        raise NotImplementedError

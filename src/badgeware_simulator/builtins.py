@@ -6,7 +6,7 @@ import re
 from functools import lru_cache
 from inspect import currentframe
 from pathlib import Path
-from typing import TYPE_CHECKING, TypeVar, cast
+from typing import Callable, TYPE_CHECKING, TypeAlias, TypeVar, cast
 
 from .picovector import image, color
 
@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from .badgeware.badge import Badge
 
 T = TypeVar("T")
+
+BuiltinsRunT: TypeAlias = Callable[[Callable[[], None]], None]
 
 
 class Builtins:
@@ -46,6 +48,16 @@ class Builtins:
     @color.setter
     def color(self, color: type[color]) -> None:
         setattr(_builtins, "color", color)
+
+    # Functions
+
+    @property
+    def run(self) -> BuiltinsRunT:
+        return cast(BuiltinsRunT, getattr(_builtins, "run"))
+
+    @run.setter
+    def run(self, run: BuiltinsRunT) -> None:
+        setattr(_builtins, "run", run)
 
     # Objects
 

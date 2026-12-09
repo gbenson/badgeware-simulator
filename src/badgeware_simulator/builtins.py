@@ -8,7 +8,7 @@ from inspect import currentframe
 from pathlib import Path
 from typing import Callable, TYPE_CHECKING, TypeAlias, TypeVar, cast
 
-from .picovector import image, color
+from .picovector import image, color, vec2
 
 if TYPE_CHECKING:
     from .badgeware.badge import Badge
@@ -48,6 +48,14 @@ class Builtins:
     @color.setter
     def color(self, color: type[color]) -> None:
         setattr(_builtins, "color", color)
+
+    @property
+    def vec2(self) -> type[vec2]:
+        return cast(type[vec2], getattr(_builtins, "vec2"))
+
+    @vec2.setter
+    def vec2(self, vec2: type[vec2]) -> None:
+        setattr(_builtins, "vec2", vec2)
 
     # Functions
 

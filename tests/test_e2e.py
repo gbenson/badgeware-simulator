@@ -11,7 +11,8 @@ def test_lander() -> None:
     topdir = testdir.parent
     appdir = topdir.parent / "lander/src/lander"
     try:
-        launch(appdir)
+        with pytest.raises(SystemExit):
+            launch(appdir)
     except FileNotFoundError as e:
         assert e.filename == str(appdir / "__init__.py")
         pytest.skip(reason="test app not present")

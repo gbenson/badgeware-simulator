@@ -84,11 +84,21 @@ class Display:
 
     def update(self) -> None:
         self._surface.update()
+        simulator._poll()
 
 
 @dataclass(frozen=True)
 class Simulator:
     display: Display = field(default_factory=Display)
+    _events: list[pygame.event.Event] = field(default_factory=list)
+
+    def _poll(self) -> None:
+        while (event := pygame.event.poll()):
+            if event.type == pygame.NOEVENT:
+                break
+            if event.type == pygame.QUIT:
+                exit(0)
+            self._events.append(event)
 
 
 simulator = Simulator()

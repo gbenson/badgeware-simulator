@@ -40,6 +40,10 @@ class _DisplaySurface:
         kwargs = {} if want_depth < 1 else {"depth": want_depth}
         return pygame.Surface((self.width, self.height), **kwargs)
 
+    def update(self) -> None:
+        self._display.blit(self.surface, self._clip)
+        pygame.display.flip()
+
 
 class _NilSurface(_DisplaySurface):
     def __init__(self) -> None:
@@ -77,6 +81,9 @@ class Display:
         if ds.id == buffer:
             return ds.surface
         raise NotImplementedError  # pragma: no cover
+
+    def update(self) -> None:
+        self._surface.update()
 
 
 @dataclass(frozen=True)

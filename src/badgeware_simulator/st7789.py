@@ -20,4 +20,4 @@ class ST7789:
         return compat.memoryview(simulator.display)
 
     def update(self) -> None:
-        raise NotImplementedError
+        simulator.display.update()

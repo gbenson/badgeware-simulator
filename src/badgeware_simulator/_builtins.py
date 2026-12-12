@@ -39,32 +39,6 @@ class Builtins:
     def VSYNC(self, value: int) -> None:
         setattr(_builtins, "VSYNC", value)
 
-    # Types
-
-    @property
-    def color(self) -> type[color]:
-        return cast(type[color], getattr(_builtins, "color"))
-
-    @color.setter
-    def color(self, color: type[color]) -> None:
-        setattr(_builtins, "color", color)
-
-    @property
-    def image(self) -> type[image]:
-        return cast(type[image], getattr(_builtins, "image"))
-
-    @image.setter
-    def image(self, image: type[image]) -> None:
-        setattr(_builtins, "image", image)
-
-    @property
-    def vec2(self) -> type[vec2]:
-        return cast(type[vec2], getattr(_builtins, "vec2"))
-
-    @vec2.setter
-    def vec2(self, vec2: type[vec2]) -> None:
-        setattr(_builtins, "vec2", vec2)
-
     # Functions
 
     @property
@@ -92,6 +66,32 @@ class Builtins:
     @screen.setter
     def screen(self, screen: image) -> None:
         setattr(_builtins, "screen", screen)
+
+    # Types
+
+    @property
+    def color(self) -> type[color]:
+        return cast(type[color], getattr(_builtins, "color"))
+
+    @color.setter
+    def color(self, color: type[color]) -> None:
+        setattr(_builtins, "color", color)
+
+    @property
+    def image(self) -> type[image]:
+        return cast(type[image], getattr(_builtins, "image"))
+
+    @image.setter
+    def image(self, image: type[image]) -> None:
+        setattr(_builtins, "image", image)
+
+    @property
+    def vec2(self) -> type[vec2]:
+        return cast(type[vec2], getattr(_builtins, "vec2"))
+
+    @vec2.setter
+    def vec2(self, vec2: type[vec2]) -> None:
+        setattr(_builtins, "vec2", vec2)
 
 
 builtins = Builtins()

@@ -2,7 +2,7 @@ import sys
 
 from typing import overload
 
-from ..builtins import builtins, builtin
+from .._builtins import builtins, builtin
 from ..picovector import image
 
 from . import display

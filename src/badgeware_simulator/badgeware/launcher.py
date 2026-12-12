@@ -7,7 +7,7 @@ from secrets import token_urlsafe
 from threading import Lock
 
 from ..atomic import prepended_to_sys_path
-from ..builtins import builtins
+from .._builtins import builtins
 
 from .badge import Badge
 

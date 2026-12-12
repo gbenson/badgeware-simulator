@@ -3,7 +3,7 @@ from typing import Callable
 from .. import picovector
 from .. import st7789
 
-from ..builtins import builtins
+from .._builtins import builtins
 
 display = st7789.ST7789()
 

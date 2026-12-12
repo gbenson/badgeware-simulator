@@ -21,5 +21,6 @@ def _run(update: Callable[[], None]) -> None:
 
 
 builtins.color = picovector.color
+builtins.image = picovector.image
 builtins.run = _run
 builtins.vec2 = picovector.vec2

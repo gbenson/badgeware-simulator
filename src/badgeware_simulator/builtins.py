@@ -50,6 +50,14 @@ class Builtins:
         setattr(_builtins, "color", color)
 
     @property
+    def image(self) -> type[image]:
+        return cast(type[image], getattr(_builtins, "image"))
+
+    @image.setter
+    def image(self, image: type[image]) -> None:
+        setattr(_builtins, "image", image)
+
+    @property
     def vec2(self) -> type[vec2]:
         return cast(type[vec2], getattr(_builtins, "vec2"))
 

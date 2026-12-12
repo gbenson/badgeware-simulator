@@ -35,6 +35,14 @@ class Builtins:
         setattr(_builtins, "HIRES", value)
 
     @property
+    def LORES(self) -> int:
+        return cast(int, getattr(_builtins, "LORES"))
+
+    @LORES.setter
+    def LORES(self, value: int) -> None:
+        setattr(_builtins, "LORES", value)
+
+    @property
     def VSYNC(self) -> int:
         return cast(int, getattr(_builtins, "VSYNC"))
 

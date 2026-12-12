@@ -6,7 +6,7 @@ you can run flake8/mypy on them without them complaining about
 all the missing symbols.
 """
 from ._builtins import BuiltinsRunT
-from .badgeware.badge import Badge, HIRES, VSYNC
+from .badgeware.badge import Badge, HIRES, LORES, VSYNC
 from .picovector import color, image, vec2
 
 badge: Badge
@@ -17,6 +17,7 @@ screen: image
 
 __all__ = [
     "HIRES",
+    "LORES",
     "VSYNC",
     "badge",
     "color",

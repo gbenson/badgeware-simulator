@@ -11,12 +11,15 @@ if sys.version_info[:2] < (3, 12):
     from ..compat import memoryview  # pragma: no cover
 
 
-#LORES = builtin(0b00)
+LORES = builtin(0b00)
 HIRES = builtin(0b01)
 VSYNC = builtin(0b10)
 
 
 class Badge:
+    def __init__(self) -> None:
+        self.mode(LORES)
+
     @overload
     def mode(self, mode: None = None) -> int:
         ...

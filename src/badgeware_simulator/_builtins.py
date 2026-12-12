@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+# Don't forget to update badgeware_simulator.builtins (the
+# one WITHOUT the underscore) when adding/changing builtins.
+
 import builtins as _builtins
 import re
 

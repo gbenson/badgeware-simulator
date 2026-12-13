@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass
-class Vec2:
+class vec2:
     x: int
     y: int
 

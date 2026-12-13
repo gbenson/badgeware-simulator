@@ -2,11 +2,11 @@ import pygame
 
 from ..simulator import simulator
 
-from .color import Color as color
-from .vec2 import Vec2 as vec2
+from .color import color
+from .vec2 import vec2
 
 
-class Image:
+class image:
     def __init__(self, width: int, height: int, buffer: memoryview):
         self.width = width
         self.height = height

@@ -12,7 +12,7 @@ class _Color:
     a: int
 
 
-class Color(_Color):
+class color(_Color):
     def __init__(self, *args: Any, **kwargs: Any):
         try:
             super().__init__(*kwargs["_badgeware_simulator_only"])
@@ -27,7 +27,7 @@ class Color(_Color):
     def _rgba(self) -> tuple[int, int, int, int]:
         return self.r, self.g, self.b, self.a
 
-    black: Color
+    black: color
 
 
-Color.black = Color.rgb(0, 0, 0)
+color.black = color.rgb(0, 0, 0)

@@ -60,6 +60,9 @@ class image:
         assert pen is not None
         return pen._rgba
 
+    def blit(self, source: Self, dest: vec2) -> None:
+        self._surface.blit(source._surface, dest._xy)
+
     def spritesheet(self, cols: int = 1, rows: int = 1, /) -> spritesheet:
         return spritesheet._from_image(self, rows, cols)
 

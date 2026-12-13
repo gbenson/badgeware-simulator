@@ -5,6 +5,7 @@ import pygame
 from ..simulator import simulator
 
 from .color import color
+from .spritesheet import spritesheet
 from .vec2 import vec2
 
 
@@ -49,11 +50,18 @@ class image:
     def load(cls, filename: str, /) -> Self:
         return cls(_badgeware_simulator_only=pygame.image.load(filename))
 
+    def _subsurface(self, rect: pygame.Rect) -> Self:
+        cls = type(self)
+        return cls(_badgeware_simulator_only=self._surface.subsurface(rect))
+
     @property
     def _pen(self) -> tuple[int, int, int, int]:
         pen = self.pen
         assert pen is not None
         return pen._rgba
+
+    def spritesheet(self, cols: int = 1, rows: int = 1, /) -> spritesheet:
+        return spritesheet._from_image(self, rows, cols)
 
     def triangle(self, p0: vec2, p1: vec2, p2: vec2) -> None:
         # XXX N.B. this overdraws 1px w.r.t. real picovector
